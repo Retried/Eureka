@@ -2,7 +2,7 @@ package org.valkyrienskies.eureka.blockentity
 
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
-import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.core.Registry
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerLevel
@@ -205,10 +205,10 @@ open class EngineBlockEntity(type: BlockEntityType<*>, pos: BlockPos, state: Blo
     private fun syncTanks() {
         val left = tanks.getOrNull(0)
         val right = tanks.getOrNull(1)
-        leftTankFluid = left?.let { BuiltInRegistries.FLUID.getId(it.fluid) } ?: 0
+        leftTankFluid = left?.let { Registry.FLUID.getId(it.fluid) } ?: 0
         leftTankAmount = left?.amount ?: 0
         leftTankCapacity = left?.capacity ?: 0
-        rightTankFluid = right?.let { BuiltInRegistries.FLUID.getId(it.fluid) } ?: 0
+        rightTankFluid = right?.let { Registry.FLUID.getId(it.fluid) } ?: 0
         rightTankAmount = right?.amount ?: 0
         rightTankCapacity = right?.capacity ?: 0
     }

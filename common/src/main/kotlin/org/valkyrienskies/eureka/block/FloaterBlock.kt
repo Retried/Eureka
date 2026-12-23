@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.SoundType
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.BlockStateProperties.POWER
-import net.minecraft.world.level.material.MapColor
+import net.minecraft.world.level.material.Material
 import org.valkyrienskies.core.api.VsBeta
 import org.valkyrienskies.core.api.util.GameTickOnly
 import org.valkyrienskies.eureka.api.EurekaApi
@@ -27,7 +27,7 @@ open class FloaterBlock @JvmOverloads constructor(
 
     companion object {
         @JvmStatic
-        fun defaultProperties(): Properties = Properties.of().mapColor(MapColor.WOOD)
+        fun defaultProperties(): Properties = Properties.of(Material.WOOD)
             .sound(SoundType.WOOL).strength(1.0f, 2.0f)
     }
 

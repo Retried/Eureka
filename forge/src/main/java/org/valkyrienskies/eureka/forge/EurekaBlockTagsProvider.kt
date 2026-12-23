@@ -1,20 +1,17 @@
 package org.valkyrienskies.eureka.forge
 
-import net.minecraft.core.HolderLookup
-import net.minecraft.data.PackOutput
+import net.minecraft.data.DataGenerator
+import net.minecraft.data.tags.BlockTagsProvider
 import net.minecraft.tags.BlockTags
-import net.minecraftforge.common.data.BlockTagsProvider
 import net.minecraftforge.common.data.ExistingFileHelper
 import org.valkyrienskies.eureka.EurekaBlocks
-import java.util.concurrent.CompletableFuture
 
 class EurekaBlockTagsProvider(
-    output: PackOutput,
-    lookupProvider: CompletableFuture<HolderLookup.Provider>,
+    generator: DataGenerator,
     modId: String,
     existingFileHelper: ExistingFileHelper?
-) : BlockTagsProvider(output, lookupProvider, modId, existingFileHelper) {
-    override fun addTags(arg: HolderLookup.Provider) {
+) : BlockTagsProvider(generator, modId, existingFileHelper) {
+    override fun addTags() {
         tag(BlockTags.WOOL)
             .add(EurekaBlocks.BALLOON.get())
             .add(EurekaBlocks.WHITE_BALLOON.get())

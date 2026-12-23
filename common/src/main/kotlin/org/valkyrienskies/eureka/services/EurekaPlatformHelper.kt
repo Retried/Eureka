@@ -1,5 +1,8 @@
 package org.valkyrienskies.eureka.services
 
+import net.minecraft.resources.ResourceLocation
+import net.minecraft.world.item.CreativeModeTab
+import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.material.Fluid
 import java.util.ServiceLoader
 
@@ -7,6 +10,8 @@ import java.util.ServiceLoader
  * Loader specific helpers, implemented in the Forge and Fabric modules.
  */
 interface EurekaPlatformHelper {
+    fun createCreativeTab(id: ResourceLocation, stack: () -> ItemStack): CreativeModeTab
+
     fun isModLoaded(modId: String): Boolean
 
     /**

@@ -3,7 +3,7 @@ package org.valkyrienskies.eureka.blockentity
 import net.minecraft.commands.arguments.EntityAnchorArgument
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction.Axis
-import net.minecraft.core.registries.Registries
+import net.minecraft.core.Registry
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.server.level.ServerLevel
@@ -43,7 +43,7 @@ import org.valkyrienskies.mod.mixinducks.world.entity.PlayerDuck
 import org.valkyrienskies.mod.util.logger
 
  var ASSEMBLE_BLACKLIST: TagKey<Block> =
-     TagKey.create(Registries.BLOCK, ResourceLocation(EurekaMod.MOD_ID, "assemble_blacklist"))
+     TagKey.create(Registry.BLOCK_REGISTRY, ResourceLocation(EurekaMod.MOD_ID, "assemble_blacklist"))
 
 class ShipHelmBlockEntity(pos: BlockPos, state: BlockState) :
     BlockEntity(EurekaBlockEntities.SHIP_HELM.get(), pos, state), MenuProvider {
@@ -196,7 +196,7 @@ class ShipHelmBlockEntity(pos: BlockPos, state: BlockState) :
             level as ServerLevel,
             ship,
             this.blockPos,
-            BlockPos.containing(inWorld.x, inWorld.y, inWorld.z)
+            BlockPos(inWorld.x, inWorld.y, inWorld.z)
         )
         // ship.die() TODO i think we do need this no? or autodetect on all air
 

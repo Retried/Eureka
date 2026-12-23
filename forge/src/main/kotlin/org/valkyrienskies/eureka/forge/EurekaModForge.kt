@@ -1,17 +1,14 @@
 package org.valkyrienskies.eureka.forge
 
-import net.minecraft.core.registries.Registries
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraftforge.eventbus.api.IEventBus
 import net.minecraftforge.fml.common.Mod
 import net.minecraftforge.fml.config.ModConfig
 import net.minecraftforge.fml.event.config.ModConfigEvent
-import net.minecraftforge.registries.DeferredRegister
 import org.valkyrienskies.eureka.EurekaConfig
 import org.valkyrienskies.eureka.EurekaMod
 import org.valkyrienskies.eureka.EurekaMod.init
 import org.valkyrienskies.eureka.forge.registry.FuelRegistryImpl
-import org.valkyrienskies.eureka.registry.CreativeTabs
 import thedarkcolour.kotlinforforge.forge.FORGE_BUS
 import thedarkcolour.kotlinforforge.forge.LOADING_CONTEXT
 import thedarkcolour.kotlinforforge.forge.MOD_BUS
@@ -34,12 +31,6 @@ class EurekaModForge {
         FORGE_BUS.addGenericListener(BlockEntity::class.java, EngineFluidCapability::attach)
         FuelRegistryImpl()
         init()
-
-        val deferredRegister = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, EurekaMod.MOD_ID)
-        deferredRegister.register("general") {
-            CreativeTabs.create()
-        }
-        deferredRegister.register(getModBus())
     }
 
     companion object {

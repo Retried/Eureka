@@ -1,0 +1,18 @@
+// The 1.19.2 builds of Valkyrien Skies and Create are not on a Maven with their dependencies listed. The libraries
+// that Eureka compiles against are taken out of the release jars, where both mods ship them. That also guarantees the
+// exact versions players run.
+ext.nestedJars = { String dependency, String name, String include ->
+    def modJar = configurations.detachedConfiguration(
+        dependencies.create(dependency)
+    ).with { transitive = false; it }.singleFile
+    def outDir = new File(rootDir, ".gradle/nested-jars/${name}")
+    if (!outDir.isDirectory()) {
+        copy {
+            from(zipTree(modJar)) { it.include(include) }
+            into(outDir)
+            eachFile { it.path = it.name }
+            includeEmptyDirs = false
+        }
+    }
+    return fileTree(outDir) { it.include("*.jar") }.files.sort()
+}

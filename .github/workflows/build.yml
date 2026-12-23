@@ -17,23 +17,29 @@ jobs:
           submodules: true # Clone with vs-core submodule
       - uses: gradle/wrapper-validation-action@v3
 
-  test-server:
-    name: Test Server
-    strategy:
-      matrix:
-        serverType: [ 'fabric', 'forge' ]
+  build:
+    name: Build
     runs-on: ubuntu-latest
     timeout-minutes: 20 # Fail after 20 minutes
     steps:
-      - name: Shallow Clone (--recurse-submodules)
-        uses: actions/checkout@v2
-        with:
-          submodules: recursive
+      - uses: actions/checkout@v4
 
-      - name: Setup Gradle & Caches
-        uses: "./.github/actions/setup-gradle"
-
-      - name: Test Server
-        uses: ValkyrienSkies/Minecraft-Architectury-Testing@v1.9
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
         with:
-          serverType: ${{ matrix.serverType }}
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build
+        run: ./gradlew :forge:build --console=plain
+
+      - name: Upload the mod jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: eureka-forge-1.19.2
+          path: |
+            forge/build/libs/*.jar
+            !forge/build/libs/*-sources.jar

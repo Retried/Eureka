@@ -1,29 +1,8 @@
 pluginManagement {
     repositories {
-        /*maven {
-            val vs_maven_url: String? by settings
-            val vs_maven_username: String? by settings
-            val vs_maven_password: String? by settings
-
-            name = "Valkyrien Skies Internal"
-            url = uri(vs_maven_url ?: "https://maven.valkyrienskies.org")
-
-            if (vs_maven_username != null && vs_maven_password != null) {
-                credentials {
-                    username = vs_maven_username!!
-                    password = vs_maven_password!!
-                }
-            }
-        }*/
         gradlePluginPortal()
-        maven("https://maven.valkyrienskies.org") {
-            name = "Valkyrien Skies"
-        }
         maven("https://maven.fabricmc.net/") {
             name = "Fabric"
-        }
-        maven("https://repo.spongepowered.org/repository/maven-public/") {
-            name = "Sponge Snapshots"
         }
         maven("https://maven.minecraftforge.net") {
             name = "Forge"
@@ -48,8 +27,7 @@ pluginManagement {
     }
 }
 
-include("common")
-include("fabric")
+// common/ has no project of its own on this branch: forge/ compiles its sources directly, see forge/build.gradle
 include("forge")
 
 rootProject.name = "vs-eureka-mod"

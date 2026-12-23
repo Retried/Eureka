@@ -1,10 +1,10 @@
 package org.valkyrienskies.eureka.gui.engine
 
 import com.mojang.blaze3d.systems.RenderSystem
-import net.minecraft.client.gui.GuiGraphics
+import com.mojang.blaze3d.vertex.PoseStack
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.client.renderer.GameRenderer
-import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.core.Registry
 import net.minecraft.network.chat.Component
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.tags.FluidTags
@@ -20,7 +20,7 @@ class EngineScreen(handler: EngineScreenMenu, playerInventory: Inventory, text: 
     AbstractContainerScreen<EngineScreenMenu>(handler, playerInventory, text) {
 
     // The texture is 512 so every coord is 2 pixels big
-    override fun renderBg(guiGraphics: GuiGraphics, partialTicks: Float, mouseX: Int, mouseY: Int) {
+    override fun renderBg(poseStack: PoseStack, partialTicks: Float, mouseX: Int, mouseY: Int) {
         RenderSystem.setShader { GameRenderer.getPositionTexShader() }
         RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f)
         RenderSystem.setShaderTexture(0, TEXTURE)
@@ -29,10 +29,10 @@ class EngineScreen(handler: EngineScreenMenu, playerInventory: Inventory, text: 
 
         menu as EngineScreenMenu
 
-        guiGraphics.pose().pushPose()
+        poseStack.pushPose()
         // This matrix magic is bcs the texture is 512x512 and is 256x256 mc classic (mojank)
-        guiGraphics.pose().translate(xP.toDouble(), yP.toDouble(), 0.0)
-        guiGraphics.pose().scale(2f, 2f, 2F)
+        poseStack.translate(xP.toDouble(), yP.toDouble(), 0.0)
+        poseStack.scale(2f, 2f, 2F)
 
         // Draw the container background
         val (containerX, containerY) = if (menu.heatLevel > 1)
@@ -40,7 +40,7 @@ class EngineScreen(handler: EngineScreenMenu, playerInventory: Inventory, text: 
         else
             Pair(CONTAINER_X, CONTAINER_Y)
 
-        guiGraphics.blit(TEXTURE, FIRE_HOLE_X, FIRE_HOLE_Y, containerX, containerY, FIRE_HOLE_WIDTH, FIRE_HOLE_HEIGHT)
+        blit(poseStack, FIRE_HOLE_X, FIRE_HOLE_Y, containerX, containerY, FIRE_HOLE_WIDTH, FIRE_HOLE_HEIGHT)
 
         // region COALS
         // Draw the coal
@@ -50,7 +50,7 @@ class EngineScreen(handler: EngineScreenMenu, playerInventory: Inventory, text: 
             fun coal(xC: Int, yC: Int, heightC: Int, mult: Float) {
                 val drop = (t * mult).toInt()
                 val calcY = FIRE_HOLE_HEIGHT - heightC + drop
-                guiGraphics.blit(TEXTURE, FIRE_HOLE_X, FIRE_HOLE_Y + calcY, xC, yC, COAL_WIDTH, heightC)
+                blit(poseStack, FIRE_HOLE_X, FIRE_HOLE_Y + calcY, xC, yC, COAL_WIDTH, heightC)
             }
 
             coal(COAL_4_X, COAL_4_Y, COAL_4_HEIGHT, COAL_4_MULT)
@@ -66,31 +66,31 @@ class EngineScreen(handler: EngineScreenMenu, playerInventory: Inventory, text: 
         else
             Pair(GLASS_X, GLASS_Y)
 
-        guiGraphics.blit(TEXTURE, FIRE_HOLE_X, FIRE_HOLE_Y, glassX, glassY, FIRE_HOLE_WIDTH, FIRE_HOLE_HEIGHT)
+        blit(poseStack, FIRE_HOLE_X, FIRE_HOLE_Y, glassX, glassY, FIRE_HOLE_WIDTH, FIRE_HOLE_HEIGHT)
 
         // Draw the inventory
-        guiGraphics.blit(TEXTURE, 0, 0, 0, 0, imageWidth / 2, imageHeight / 2)
-        guiGraphics.pose().popPose()
+        blit(poseStack, 0, 0, 0, 0, imageWidth / 2, imageHeight / 2)
+        poseStack.popPose()
 
         // Gauges for the tanks of addon engines (like a steam engine's water)
-        gauges().forEach { gauge -> drawGauge(guiGraphics, xP + gauge.x, yP + GAUGE_Y, gauge) }
+        gauges().forEach { gauge -> drawGauge(poseStack, xP + gauge.x, yP + GAUGE_Y, gauge) }
     }
 
     private class Gauge(val x: Int, val fluid: Fluid, val amount: Int, val capacity: Int)
 
     private fun gauges(): List<Gauge> = buildList {
         if (menu.leftTankCapacity > 0) add(
-            Gauge(LEFT_GAUGE_X, BuiltInRegistries.FLUID.byId(menu.leftTankFluid), menu.leftTankAmount, menu.leftTankCapacity)
+            Gauge(LEFT_GAUGE_X, Registry.FLUID.byId(menu.leftTankFluid), menu.leftTankAmount, menu.leftTankCapacity)
         )
         if (menu.rightTankCapacity > 0) add(
-            Gauge(RIGHT_GAUGE_X, BuiltInRegistries.FLUID.byId(menu.rightTankFluid), menu.rightTankAmount, menu.rightTankCapacity)
+            Gauge(RIGHT_GAUGE_X, Registry.FLUID.byId(menu.rightTankFluid), menu.rightTankAmount, menu.rightTankCapacity)
         )
     }
 
-    private fun drawGauge(guiGraphics: GuiGraphics, x: Int, y: Int, gauge: Gauge) {
+    private fun drawGauge(poseStack: PoseStack, x: Int, y: Int, gauge: Gauge) {
         // Frame and background
-        guiGraphics.fill(x - 1, y - 1, x + GAUGE_WIDTH + 1, y + GAUGE_HEIGHT + 1, 0xFF8B8B8B.toInt())
-        guiGraphics.fill(x, y, x + GAUGE_WIDTH, y + GAUGE_HEIGHT, 0xFF1E1E1E.toInt())
+        fill(poseStack, x - 1, y - 1, x + GAUGE_WIDTH + 1, y + GAUGE_HEIGHT + 1, 0xFF8B8B8B.toInt())
+        fill(poseStack, x, y, x + GAUGE_WIDTH, y + GAUGE_HEIGHT, 0xFF1E1E1E.toInt())
 
         val level = if (gauge.capacity > 0 && gauge.fluid != Fluids.EMPTY)
             (gauge.amount.toLong() * GAUGE_HEIGHT / gauge.capacity).toInt().coerceIn(0, GAUGE_HEIGHT) else 0
@@ -98,32 +98,35 @@ class EngineScreen(handler: EngineScreenMenu, playerInventory: Inventory, text: 
             val top = y + GAUGE_HEIGHT - level
             val state = gauge.fluid.defaultFluidState().createLegacyBlock()
             if (state.isAir) {
-                guiGraphics.fill(x, top, x + GAUGE_WIDTH, y + GAUGE_HEIGHT, 0xFF3F76E4.toInt())
+                fill(poseStack, x, top, x + GAUGE_WIDTH, y + GAUGE_HEIGHT, 0xFF3F76E4.toInt())
             } else {
                 val sprite = minecraft!!.blockRenderer.blockModelShaper.getParticleIcon(state)
                 val tint = fluidTint(gauge.fluid)
-                guiGraphics.enableScissor(x, top, x + GAUGE_WIDTH, y + GAUGE_HEIGHT)
+                RenderSystem.setShader { GameRenderer.getPositionTexShader() }
+                RenderSystem.setShaderTexture(0, sprite.atlas().location())
+                RenderSystem.setShaderColor(
+                    (tint shr 16 and 0xFF) / 255f, (tint shr 8 and 0xFF) / 255f, (tint and 0xFF) / 255f, 1f
+                )
+                enableScissor(x, top, x + GAUGE_WIDTH, y + GAUGE_HEIGHT)
                 var tileY = y + GAUGE_HEIGHT - 16
                 while (tileY + 16 > top) {
-                    guiGraphics.blit(
-                        x, tileY, 0, 16, 16, sprite,
-                        (tint shr 16 and 0xFF) / 255f, (tint shr 8 and 0xFF) / 255f, (tint and 0xFF) / 255f, 1f
-                    )
+                    blit(poseStack, x, tileY, 0, 16, 16, sprite)
                     tileY -= 16
                 }
-                guiGraphics.disableScissor()
+                disableScissor()
+                RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f)
             }
         }
 
         // Marks every quarter
         for (i in 1..3) {
             val markY = y + GAUGE_HEIGHT * i / 4
-            guiGraphics.fill(x, markY, x + GAUGE_WIDTH / 2, markY + 1, 0xAA000000.toInt())
+            fill(poseStack, x, markY, x + GAUGE_WIDTH / 2, markY + 1, 0xAA000000.toInt())
         }
     }
 
-    override fun render(guiGraphics: GuiGraphics, mouseX: Int, mouseY: Int, partialTick: Float) {
-        super.render(guiGraphics, mouseX, mouseY, partialTick)
+    override fun render(poseStack: PoseStack, mouseX: Int, mouseY: Int, partialTick: Float) {
+        super.render(poseStack, mouseX, mouseY, partialTick)
 
         val xP = (width - imageWidth) / 2
         val yP = (height - imageHeight) / 2
@@ -140,7 +143,7 @@ class EngineScreen(handler: EngineScreenMenu, playerInventory: Inventory, text: 
             lines.add(fluidName(hovered.fluid))
         }
         lines.add(Component.translatable("gui.vs_eureka.tank_amount", hovered.amount, hovered.capacity))
-        guiGraphics.renderComponentTooltip(font, lines, mouseX, mouseY)
+        renderComponentTooltip(poseStack, lines, mouseX, mouseY)
     }
 
     /**
@@ -155,11 +158,11 @@ class EngineScreen(handler: EngineScreenMenu, playerInventory: Inventory, text: 
     private fun fluidName(fluid: Fluid): Component {
         val block = fluid.defaultFluidState().createLegacyBlock().block
         if (block != Blocks.AIR) return block.name
-        val id = BuiltInRegistries.FLUID.getKey(fluid)
+        val id = Registry.FLUID.getKey(fluid)
         return Component.translatable("fluid.${id.namespace}.${id.path}")
     }
 
-    override fun renderLabels(guiGraphics: GuiGraphics, mouseX: Int, mouseY: Int) {
+    override fun renderLabels(poseStack: PoseStack, mouseX: Int, mouseY: Int) {
         // super.renderLabels(poseStack, mouseX, mouseY)
     }
 

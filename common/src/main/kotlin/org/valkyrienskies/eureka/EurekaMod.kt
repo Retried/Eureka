@@ -24,8 +24,8 @@ object EurekaMod {
     @JvmStatic
     fun initClient() {
         EurekaClientScreens.register()
-        // Ponder comes with Create; the scenes class is only loaded when it is installed
-        if (EurekaPlatformHelper.INSTANCE.isModLoaded("ponder")) {
+        // On 1.19.2 Ponder is a part of Create; the scenes class is only loaded when it is installed
+        if (EurekaPlatformHelper.INSTANCE.isModLoaded("create")) {
             EurekaPonder.register()
         }
     }

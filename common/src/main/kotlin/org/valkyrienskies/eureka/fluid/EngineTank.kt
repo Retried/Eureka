@@ -1,6 +1,6 @@
 package org.valkyrienskies.eureka.fluid
 
-import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.core.Registry
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.level.material.Fluid
@@ -61,7 +61,7 @@ class EngineTank(
 
     fun save(tag: CompoundTag, key: String) {
         val t = CompoundTag()
-        t.putString("Fluid", BuiltInRegistries.FLUID.getKey(fluid).toString())
+        t.putString("Fluid", Registry.FLUID.getKey(fluid).toString())
         t.putInt("Amount", amount)
         tag.put(key, t)
     }
@@ -70,6 +70,6 @@ class EngineTank(
         if (!tag.contains(key)) return setState(Fluids.EMPTY, 0)
         val t = tag.getCompound(key)
         val id = ResourceLocation.tryParse(t.getString("Fluid")) ?: return setState(Fluids.EMPTY, 0)
-        setState(BuiltInRegistries.FLUID.get(id), t.getInt("Amount"))
+        setState(Registry.FLUID.get(id), t.getInt("Amount"))
     }
 }

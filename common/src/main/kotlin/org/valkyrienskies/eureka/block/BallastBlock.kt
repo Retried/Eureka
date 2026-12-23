@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.SoundType
 import net.minecraft.world.level.block.state.BlockState
 import net.minecraft.world.level.block.state.StateDefinition
 import net.minecraft.world.level.block.state.properties.BlockStateProperties.POWER
-import net.minecraft.world.level.material.MapColor
+import net.minecraft.world.level.material.Material
 import org.valkyrienskies.eureka.api.EurekaApi
 import org.valkyrienskies.eureka.api.SignalControlled
 
@@ -22,7 +22,7 @@ open class BallastBlock @JvmOverloads constructor(
 
     companion object {
         @JvmStatic
-        fun defaultProperties(): Properties = Properties.of().mapColor(MapColor.STONE)
+        fun defaultProperties(): Properties = Properties.of(Material.STONE)
             .sound(SoundType.STONE).strength(1.0f, 2.0f)
     }
 

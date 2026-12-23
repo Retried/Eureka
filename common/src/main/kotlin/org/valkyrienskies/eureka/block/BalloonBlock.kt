@@ -3,6 +3,7 @@ package org.valkyrienskies.eureka.block
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.server.level.ServerLevel
+import net.minecraft.world.damagesource.DamageSource
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.projectile.Projectile
 import net.minecraft.world.level.Level
@@ -27,7 +28,7 @@ open class BalloonBlock @JvmOverloads constructor(
 ) : Block(properties) {
 
     override fun fallOn(level: Level, state: BlockState, blockPos: BlockPos, entity: Entity, f: Float) {
-        entity.causeFallDamage(f, 0.2f, entity.damageSources().fall())
+        entity.causeFallDamage(f, 0.2f, DamageSource.FALL)
     }
 
     @OptIn(GameTickOnly::class)
@@ -66,7 +67,7 @@ open class BalloonBlock @JvmOverloads constructor(
         if (!canBePopped(level, state)) return
 
         level.destroyBlock(hit.blockPos, false)
-        Direction.entries.forEach {
+        Direction.values().forEach {
             val neighbor = hit.blockPos.relative(it)
             val neighborState = level.getBlockState(neighbor)
             if (neighborState.block == this && canBePopped(level, neighborState) &&

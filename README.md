@@ -19,9 +19,10 @@ You can help [translate Eureka](https://www.valkyrienskies.org/translate/eureka)
 
 ![Eureka_blocks.jpg](https://static.wikitide.net/valkyrienskieswiki/8/80/Eureka_blocks.jpg)
 
+## Minecraft 1.19.2
+This branch is a backport of Eureka 1.7.0 to Minecraft 1.19.2 with Forge 43.5.2. There is no Fabric version, because the
+Valkyrien Skies 2.4 backport it runs on is for Forge only. The Ponder scenes show when Create 0.5.1 is installed.
+
 ## Dependencies
-- [Valkyrien Skies](https://github.com/ValkyrienSkies/Valkyrien-Skies-2)
-- [Kotlin For Forge](https://www.curseforge.com/minecraft/mc-mods/kotlin-for-forge) (Forge users only)
-- [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) (Fabric users only)
-- [Fabric Language Kotlin](https://www.curseforge.com/minecraft/mc-mods/fabric-language-kotlin) (Fabric users only)
-- [Forge Config API Port](https://www.curseforge.com/minecraft/mc-mods/forge-config-api-port-fabric) (Fabric users only)
+- [Valkyrien Skies 2.4.12 for 1.19.2](https://github.com/Retried/Valkyrien-Skies-2/releases)
+- [Kotlin For Forge](https://www.curseforge.com/minecraft/mc-mods/kotlin-for-forge) 3.12.0

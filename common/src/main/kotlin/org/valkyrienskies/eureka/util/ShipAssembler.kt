@@ -14,7 +14,7 @@ import org.joml.Vector3d
 import org.valkyrienskies.core.api.ships.ServerShip
 import org.valkyrienskies.core.util.datastructures.DenseBlockPosSet
 import org.valkyrienskies.eureka.EurekaConfig
-import org.valkyrienskies.mod.common.assembly.createNewShipWithBlocks
+import org.valkyrienskies.mod.common.assembly.ShipAssembler.assembleToShip
 import org.valkyrienskies.mod.common.executeIf
 import org.valkyrienskies.mod.common.isTickingChunk
 import org.valkyrienskies.mod.common.networking.PacketRestartChunkUpdates
@@ -30,14 +30,14 @@ import kotlin.math.*
 
 object ShipAssembler {
     fun collectBlocks(level: ServerLevel, center: BlockPos, predicate: (BlockState) -> Boolean): ServerShip? {
-        val blocks = DenseBlockPosSet()
+        val blocks = mutableListOf<BlockPos>()
 
-        blocks.add(center.toJOML())
+        blocks.add(center)
         val result = bfs(level, center, blocks, predicate)
-        if (result) {
-            return createNewShipWithBlocks(center, blocks, level)
+        return if (result) {
+            assembleToShip(level, blocks.toSet())
         } else {
-            return null
+            null
         }
     }
 
@@ -131,8 +131,13 @@ object ShipAssembler {
 
         ship.activeChunksSet.forEach { chunkX, chunkZ ->
             val chunk = level.getChunk(chunkX, chunkZ)
-            for (section in chunk.sections) {
+            for (sectionIndex in 0 until chunk.sections.size) {
+                val section = chunk.sections[sectionIndex]
+
                 if (section == null || section.hasOnlyAir()) continue
+
+                val bottomY = sectionIndex shl 4
+
                 for (x in 0..15) {
                     for (y in 0..15) {
                         for (z in 0..15) {
@@ -140,7 +145,7 @@ object ShipAssembler {
                             if (state.isAir) continue
 
                             val realX = (chunkX shl 4) + x
-                            val realY = section.bottomBlockY() + y
+                            val realY = bottomY + y + level.minBuildHeight
                             val realZ = (chunkZ shl 4) + z
 
                             val inWorldPos = shipToWorld.transformPosition(alloc0.set(realX + 0.5, realY + 0.5, realZ + 0.5)).floor()
@@ -177,7 +182,7 @@ object ShipAssembler {
     private fun bfs(
         level: ServerLevel,
         start: BlockPos,
-        blocks: DenseBlockPosSet,
+        blocks: MutableList<BlockPos>,
         predicate: (BlockState) -> Boolean
     ): Boolean {
 
@@ -190,7 +195,7 @@ object ShipAssembler {
             val pos = stack.pop()
 
             if (predicate(level.getBlockState(pos))) {
-                blocks.add(pos.x, pos.y, pos.z)
+                blocks.add(BlockPos(pos.x, pos.y, pos.z))
                 directions(pos) {
                     if (!blacklist.contains(it.x, it.y, it.z)) {
                         blacklist.add(it.x, it.y, it.z)
@@ -210,7 +215,7 @@ object ShipAssembler {
     }
 
     private fun directions(center: BlockPos, lambda: (BlockPos) -> Unit) {
-        if (!EurekaConfig.SERVER.diagonals) Direction.entries.forEach { lambda(center.relative(it)) }
+        if (!EurekaConfig.SERVER.diagonals) Direction.values().forEach { lambda(center.relative(it)) }
         for (x in -1..1) {
             for (y in -1..1) {
                 for (z in -1..1) {

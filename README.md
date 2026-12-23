@@ -15,16 +15,14 @@ Eureka is a simple add-on for Valkyrien Skies that fits with vanilla aesthetic a
 
 Build and design your own ship out of ordinary (or modded!) Minecraft blocks, place a Ship Helm, shift + right-click, assemble, and watch your creation suddenly infuse with physics. No longer are your Minecraft builds bound to remain forever static, sitting in the same place for all eternity.
 
+You can help [translate Eureka](https://www.valkyrienskies.org/translate/eureka) into your language.
+
 ![Eureka_blocks.jpg](https://static.wikitide.net/valkyrienskieswiki/8/80/Eureka_blocks.jpg)
 
-## Dependencies
-> [!NOTE]
-> Eureka comes with an integrated dependency downloader that will do all the hard work for you! Just download the Eureka JAR file and launch the game.
+## Minecraft 1.19.2
+This branch is a backport of Eureka 1.7.0 to Minecraft 1.19.2 with Forge 43.5.2. There is no Fabric version, because the
+Valkyrien Skies 2.4 backport it runs on is for Forge only. The Ponder scenes show when Create 0.5.1 is installed.
 
-- [Valkyrien Skies](https://github.com/ValkyrienSkies/Valkyrien-Skies-2)
-- [Architectury API](https://www.curseforge.com/minecraft/mc-mods/architectury-api)
-- [Cloth Config API](https://www.curseforge.com/minecraft/mc-mods/cloth-config)
-- [Kotlin For Forge](https://www.curseforge.com/minecraft/mc-mods/kotlin-for-forge) (Forge users only)
-- [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) (Fabric users only)
-- [Fabric Language Kotlin](https://www.curseforge.com/minecraft/mc-mods/fabric-language-kotlin) (Fabric users only)
-- [Mod Menu](https://www.curseforge.com/minecraft/mc-mods/modmenu) (Fabric users only)
+## Dependencies
+- [Valkyrien Skies 2.4.12 for 1.19.2](https://github.com/Retried/Valkyrien-Skies-2/releases)
+- [Kotlin For Forge](https://www.curseforge.com/minecraft/mc-mods/kotlin-for-forge) 3.12.0
